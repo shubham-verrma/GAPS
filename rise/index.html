@@ -25,10 +25,10 @@
   </script>
   <meta name="theme-color" content="#0A0806" />
 
-  <!-- This page is one folder deep: every shared path starts with ../ -->
-  <link rel="icon" href="../assets/icons/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png?v=2" />
-  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png?v=2" />
+  <!-- Every path starts at the site root (/), so the page works at /rise and at /rise/ -->
+  <link rel="icon" href="/assets/icons/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=2" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=2" />
 
   <!-- js-ready stamp + 2 second failsafe.
        CSS hides animation start states ONLY under html.js-ready. If rise.js
@@ -55,12 +55,12 @@
 
   <!-- The hero's cover image is the first thing on screen (it shows inside
        the RISE letters), so it is fetched ahead of everything else. -->
-  <link rel="preload" as="image" type="image/webp" href="../media/rise/rise-cover-wide.webp" media="(max-width: 767px)" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="../media/rise/rise-cover-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="/media/rise/rise-cover-wide.webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="/media/rise/rise-cover-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />
 
   <!-- Shared site styles (header, footer, mobile menu), then this page -->
-  <link rel="stylesheet" href="../assets/css/styles.css" />
-  <link rel="stylesheet" href="rise.css" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/rise/rise.css" />
 </head>
 <!-- page-gaps gives the mobile menu its dark theme, as on the home page -->
 <body class="page-gaps page-rise">
@@ -108,7 +108,7 @@
     <a href="https://rajivkchawla.com/team.html" class="mobile-menu__link mobile-menu__link--site">Team</a>
     <div class="mobile-menu__ctas">
       <a href="https://feeds.gapsindia.com/service/contact" target="_blank" rel="noopener" class="btn btn--primary">Apply to the next cohort</a>
-      <a href="../GAPS-Brochure.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Download the information booklet</a>
+      <a href="/GAPS-Brochure.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Download the information booklet</a>
     </div>
     <a href="https://rajivkchawla.com/" class="mobile-menu__back">&larr; Back to rajivkchawla.com</a>
   </div>
@@ -145,8 +145,8 @@
             <!-- Without JavaScript there are no letters: the cover fills the band -->
             <noscript>
               <picture>
-                <source media="(max-width: 767px)" srcset="../media/rise/rise-cover-wide.webp" width="1440" height="595" />
-                <img class="rise-film__fallback" src="../media/rise/rise-cover-desktop.webp" width="1920" height="1080" alt="" />
+                <source media="(max-width: 767px)" srcset="/media/rise/rise-cover-wide.webp" width="1440" height="595" />
+                <img class="rise-film__fallback" src="/media/rise/rise-cover-desktop.webp" width="1920" height="1080" alt="" />
               </picture>
             </noscript>
           </div>
@@ -203,7 +203,7 @@
                768px, the desktop image above. It fades away when the film
                starts (rise.js). -->
           <g data-rise-zoom>
-            <image class="rise-cover__image" data-rise-still data-small="../media/rise/rise-cover-wide.webp" data-large="../media/rise/rise-cover-desktop.webp" preserveAspectRatio="xMidYMid slice" fetchpriority="high" />
+            <image class="rise-cover__image" data-rise-still data-small="/media/rise/rise-cover-wide.webp" data-large="/media/rise/rise-cover-desktop.webp" preserveAspectRatio="xMidYMid slice" fetchpriority="high" />
           </g>
 
           <g mask="url(#rise-mask)">
@@ -404,7 +404,7 @@
         </div>
         <figure class="rise-prologue__photo">
           <span class="rise-prologue__frame" data-rise-drift>
-            <img src="../media/rise/photos/grv08915.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Five people standing together on stage, a trophy held between two of them" />
+            <img src="/media/rise/photos/grv08915.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Five people standing together on stage, a trophy held between two of them" />
           </span>
         </figure>
         <div class="rise-prologue__body">
@@ -655,7 +655,7 @@
           <!-- External subdomain — new tab, unlike the same-tab site links -->
           <nav class="site-footer__nav" aria-label="Footer">
             <a href="https://feeds.gapsindia.com/" target="_blank" rel="noopener">Resource Hub</a>
-            <a href="./">The Rise</a>
+            <a href="/rise/">The Rise</a>
           </nav>
         </div>
 
@@ -707,7 +707,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script type="module" src="../assets/js/main.js"></script>
-  <script type="module" src="rise.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
+  <script type="module" src="/rise/rise.js"></script>
 </body>
 </html>

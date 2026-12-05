@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE RISE 2026 — /rise
-   Follows rise/DESIGN.md. Loaded as a module after ../assets/js/main.js,
+   Follows rise/DESIGN.md. Loaded as a module after /assets/js/main.js,
    which owns the shared header, mobile menu, Lenis and the js-ready stamp.
 
    What this file does:
@@ -40,7 +40,7 @@ import {
   GALLERY_SIZE,
   PLACEHOLDER_LABELS,
   CONTROL_NAMES,
-} from "./rise-data.js";
+} from "/rise/rise-data.js";
 
 const html = document.documentElement;
 

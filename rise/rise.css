@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE RISE 2026 — /rise
-   Follows rise/DESIGN.md. Loaded after ../assets/css/styles.css, which
+   Follows rise/DESIGN.md. Loaded after /assets/css/styles.css, which
    supplies the shared GAPS header, footer and mobile menu. Everything here
    is scoped to .page-rise / .rise so the shared pieces are left alone.
 

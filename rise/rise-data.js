@@ -8,21 +8,21 @@
    lives in rise/index.html. The repeated items live here and rise.js draws
    them: speakers, awards and the gallery slots.
 
-   Paths are relative to rise/index.html, which sits one folder deep, so
-   shared files start with "../".
+   Paths start at the site root (/), so the page works at /rise and at
+   /rise/.
 
    THE PHOTOGRAPHS
    The originals are in "The Rise/" and are never edited. The copies the
    page uses were exported from them as WebP with every piece of camera
    data removed (EXIF, GPS) and turned upright:
-     speakers   ../media/rise/speakers/[name].webp        4:5, 720 x 900
+     speakers   /media/rise/speakers/[name].webp        4:5, 720 x 900
                 (the panel's card is wide, so its photo is 1440 x 900)
-     movements  ../media/rise/evening/[title].webp        1200 on the long side
+     movements  /media/rise/evening/[title].webp        1200 on the long side
                 (wide ones 1200 x 800, upright ones 960 x 1200)
-     awards     ../media/rise/awards/[winner].webp        1200 x 800
-     gallery    ../media/rise/gallery/[file].webp         1600 x 1067, opened full size
-                ../media/rise/gallery/thumb/[file].webp   600 x 400, in the ring
-     prologue   ../media/rise/photos/grv08915.webp        3:2, 1200 x 800, in index.html
+     awards     /media/rise/awards/[winner].webp        1200 x 800
+     gallery    /media/rise/gallery/[file].webp         1600 x 1067, opened full size
+                /media/rise/gallery/thumb/[file].webp   600 x 400, in the ring
+     prologue   /media/rise/photos/grv08915.webp        3:2, 1200 x 800, in index.html
    Speaker and award files are named after the person exactly as written
    below ("Dr S. S. Acharya" becomes dr-s-s-acharya, "The Founders' Panel"
    becomes the-founders-panel). Movement files are named after the title.
@@ -64,12 +64,12 @@ export const FILM = [
   {
     id: "mobile",
     maxWidth: 767,
-    src: "../media/rise/rise-teaser-mobile.mp4",
+    src: "/media/rise/rise-teaser-mobile.mp4",
     opensAt: 0.45,
   },
   {
     id: "desktop",
-    src: "../media/rise/rise-teaser-desktop.mp4",
+    src: "/media/rise/rise-teaser-desktop.mp4",
     opensAt: 0.45,
   },
 ];
@@ -118,11 +118,11 @@ export const PHOTOS = {
 };
 
 export const PHOTO_FOLDERS = {
-  speakers: "../media/rise/speakers/",
-  awards: "../media/rise/awards/",
-  movements: "../media/rise/evening/",
-  gallery: "../media/rise/gallery/",
-  galleryThumbs: "../media/rise/gallery/thumb/",
+  speakers: "/media/rise/speakers/",
+  awards: "/media/rise/awards/",
+  movements: "/media/rise/evening/",
+  gallery: "/media/rise/gallery/",
+  galleryThumbs: "/media/rise/gallery/thumb/",
 };
 
 /* --------------------------------------------------------------------------
