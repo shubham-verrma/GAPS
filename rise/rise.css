@@ -1,0 +1,2235 @@
+/* ==========================================================================
+   THE RISE 2026 — /rise
+   Follows rise/DESIGN.md. Loaded after ../assets/css/styles.css, which
+   supplies the shared GAPS header, footer and mobile menu. Everything here
+   is scoped to .page-rise / .rise so the shared pieces are left alone.
+
+   State classes on <html> (set by the inline head script and rise.js):
+     js-ready       JS is running. Start states may be hidden.
+     rise-lite      Reduced motion or Save-Data. No autoplay, no pin, no scale.
+     rise-live      rise.js has laid out the cover. Without it the hero is a
+                    plain stacked fallback with the title as real text.
+     rise-in        The load sequence has finished.
+     rise-settled   Opacity transitions are off, so scroll can drive opacity.
+     rise-static    No pin and no scale (lite, short viewport, or no GSAP).
+     rise-open      The letters have opened past the screen edges.
+     rise-rolling   The film is on screen: the cover image fades out.
+     rise-rolled    That fade is over.
+     rise-watch     No pin (see rise-static) and the button was pressed: the
+                    cover and the words step aside so the film is seen whole.
+     rise-reduced   The visitor prefers reduced motion (sections 2 to 8).
+     rise-coverflow The evening is pinned and travels sideways (desktop).
+     rise-lock      The gallery's full-size view is open; the page is held.
+     rise-failsafe  2 seconds passed without rise.js. Show everything.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens (DESIGN.md sections 1, 2 and 5)
+   -------------------------------------------------------------------------- */
+.page-rise {
+  /* Colour */
+  --rise-black: #0A0806;      /* Ballroom black: page ground, the cover */
+  --rise-ember: #F26A21;      /* the only accent */
+  --rise-amber: #F5A04A;      /* small highlights only */
+  --rise-ivory: #F3EFE8;      /* text */
+  --rise-smoke: #8E8A84;      /* secondary text */
+  --rise-glow: #3A1C0C;       /* radial light behind key moments */
+  --rise-raised: #15110D;     /* derived: card fronts, placeholders */
+  --rise-hairline: rgba(243, 239, 232, 0.14); /* derived: Ivory at 14% */
+  --rise-chip: rgba(10, 8, 6, 0.88);          /* button ground over the film */
+
+  /* Type families */
+  --rise-display: "Anton", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  --rise-human: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --rise-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  /* Type scale. Each size grows in a straight line from a 390px viewport
+     to a 1440px viewport and holds outside that range. */
+  --rise-t-figure: clamp(4.5rem, 2.829rem + 6.857vw, 9rem);          /* 72 to 144 */
+  --rise-t-heading: clamp(2.5rem, 1.571rem + 3.81vw, 5rem);          /* 40 to 80 */
+  --rise-t-card-title: clamp(1.5rem, 1.129rem + 1.524vw, 2.5rem);    /* 24 to 40 */
+  --rise-t-award: clamp(1rem, 0.861rem + 0.571vw, 1.375rem);         /* 16 to 22 */
+  --rise-t-award-top: clamp(1.75rem, 1.193rem + 2.286vw, 3.25rem);   /* 28 to 52 */
+  --rise-t-numeral: clamp(4rem, 1.771rem + 9.143vw, 10rem);          /* 64 to 160 */
+  --rise-t-human-lg: clamp(2rem, 1.35rem + 2.667vw, 3.75rem);        /* 32 to 60 */
+  --rise-t-human: clamp(1.375rem, 1.143rem + 0.952vw, 2rem);         /* 22 to 32 */
+  --rise-t-winner: clamp(1.25rem, 1.064rem + 0.762vw, 1.75rem);      /* 20 to 28 */
+  --rise-t-winner-top: clamp(1.875rem, 1.271rem + 2.476vw, 3.5rem);  /* 30 to 56 */
+  --rise-t-body-lg: clamp(1.0625rem, 1.016rem + 0.19vw, 1.1875rem);  /* 17 to 19 */
+  --rise-t-body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);         /* 16 to 17 */
+  --rise-t-caption: clamp(0.875rem, 0.852rem + 0.095vw, 0.9375rem);  /* 14 to 15 */
+  --rise-t-credit: clamp(0.875rem, 0.829rem + 0.19vw, 1rem);         /* 14 to 16 */
+  --rise-t-button: 0.9375rem;                                        /* 15 */
+  --rise-t-slot: 0.75rem;                                            /* 12 */
+
+  /* Motion (separate from the site's own tokens, which the header keeps) */
+  --rise-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --rise-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Layout */
+  --rise-pad: 20px;           /* side margin: 20 on phones, 48 on desktop */
+}
+
+/* --------------------------------------------------------------------------
+   2. Page shell
+   -------------------------------------------------------------------------- */
+html:has(> body.page-rise) {
+  background-color: #0A0806;
+  scrollbar-color: #8E8A84 #0A0806;
+}
+
+body.page-rise {
+  background-color: var(--rise-black);
+}
+
+/* The home page's faint line grid does not belong on this page */
+body.page-rise::before {
+  display: none;
+}
+
+.rise {
+  position: relative;
+  font-family: var(--rise-body);
+  font-size: var(--rise-t-body);
+  line-height: 1.6;
+  color: var(--rise-ivory);
+  background-color: var(--rise-black);
+}
+
+.rise ::selection {
+  background-color: var(--rise-ember);
+  color: var(--rise-black);
+}
+
+.rise :focus-visible {
+  outline: 2px solid var(--rise-ember);
+  outline-offset: 3px;
+}
+
+/* No paragraph ends on a single stranded word where the browser can help
+   it. :where() keeps this weightless, so a balanced line stays balanced. */
+:where(.rise p) {
+  text-wrap: pretty;
+}
+
+/* The shared header, menu and footer keep their own design. Only the
+   colour of their keyboard focus ring changes: the site's navy ring cannot
+   be seen on this page's dark ground. */
+.page-rise :focus-visible {
+  outline-color: var(--rise-ember);
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero: base. This is also the fallback when rise.js never runs: a
+   stacked column with the title as real text and the cover image in the band.
+   -------------------------------------------------------------------------- */
+.rise-hero {
+  /* How long the stage is held while the letters open. Short on phones and
+     tablets, where the film band is small; longer on desktop (section 8). */
+  --rise-pin: 80vh;
+  position: relative;
+  /* one screen to arrive, the pin, then one screen for the Prologue to
+     slide up over the film while the stage is still held */
+  height: calc(200vh + var(--rise-pin));
+  margin-top: calc(-1 * var(--header-height)); /* the stage runs under the header */
+}
+
+.rise-hero__stage {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vh, 20px);
+  height: 100vh;
+  padding-block: calc(var(--header-height) + clamp(12px, 2.4vh, 28px)) clamp(14px, 2.4vh, 28px);
+  overflow: hidden;
+  background-color: var(--rise-black);
+}
+
+@supports (height: 100svh) {
+  .rise-hero {
+    --rise-pin: 80svh;
+    height: calc(200svh + var(--rise-pin));
+  }
+
+  .rise-hero__stage {
+    gap: clamp(10px, 2svh, 20px);
+    height: 100svh;
+    padding-block: calc(var(--header-height) + clamp(12px, 2.4svh, 28px)) clamp(14px, 2.4svh, 28px);
+  }
+}
+
+/* The shared reduced-motion reset gives every element a 0.01ms transition
+   on all properties. A measurement taken straight after a style change then
+   reads the old layout, and rise.js places the wordmark from measurements.
+   So nothing structural here transitions unless a rule below says so. */
+.rise-hero,
+.rise-hero__stage,
+.rise-hero__stage > *,
+.rise-film__frame,
+.rise-film__video {
+  transition-property: none;
+}
+
+.rise-hero__credits,
+.rise-hero__title,
+.rise-hero__tagline,
+.rise-hero__detail,
+.rise-hero__actions,
+.rise-hero__cue {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding-inline: var(--rise-pad);
+}
+
+.rise-hero__actions {
+  z-index: 3;
+}
+
+/* Credit lines: who presents, and what the evening is */
+.rise-hero__eyebrow,
+.rise-hero__label {
+  margin: 0;
+  font-size: var(--rise-t-credit);
+  line-height: 1.4;
+}
+
+.rise-hero__eyebrow {
+  font-weight: 600;
+  color: var(--rise-ivory);
+}
+
+.rise-hero__label {
+  font-weight: 500;
+  color: var(--rise-smoke);
+}
+
+/* Fallback title. Visually hidden once the cut-out wordmark is drawn. */
+.rise-hero__title {
+  font-family: var(--rise-display);
+  font-size: clamp(4.5rem, 24vw, 13rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--rise-ivory);
+}
+
+.rise-hero__tagline {
+  font-family: var(--rise-human);
+  font-size: var(--rise-t-human);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+  color: var(--rise-ivory);
+}
+
+/* Date and venue: separate lines, no separator */
+.rise-hero__detail {
+  font-size: var(--rise-t-credit);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.rise-hero__date,
+.rise-hero__venue {
+  display: block;
+}
+
+.rise-hero__date {
+  color: var(--rise-ivory);
+}
+
+.rise-hero__venue {
+  color: var(--rise-smoke);
+}
+
+.rise-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rise-hero__cue {
+  margin-top: auto;
+  font-size: var(--rise-t-credit);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--rise-smoke);
+}
+
+/* --------------------------------------------------------------------------
+   4. The film
+   The teaser files carry black bars baked into the top and bottom (the
+   picture is the middle 83.9% of the frame). Scaling the video by
+   1 / 0.839 = 1.192 inside a clipped frame hides them, so the picture
+   itself always covers the frame.
+   -------------------------------------------------------------------------- */
+.rise-film {
+  position: relative;
+  z-index: 0;
+  flex: none;
+  width: 100%;
+  max-height: 46vh;
+  aspect-ratio: 16 / 9;
+}
+
+.rise-film__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--rise-black);
+}
+
+.rise-film__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.192);
+}
+
+/* The cover image: what the letters hold at rest. It is an image in the
+   cover's SVG, sized to the box around the RISE letters. It fades away once
+   the film is playing (rise.js adds rise-rolling when the film's picture is
+   on screen, rise-rolled when the fade is over) and comes back when the film
+   has played through. */
+.rise-cover__image {
+  transition: opacity 600ms ease;
+}
+
+html.rise-rolling .rise-cover__image {
+  opacity: 0;
+}
+
+html.rise-rolled .rise-cover__image {
+  visibility: hidden;
+}
+
+/* Where the hero does not pin there are no open letters to scroll to. When
+   the button starts the film there, the cover and the words fade away
+   (opacity only) and the film is seen whole in its frame; the button stays. */
+html.rise-static .rise-cover,
+html.rise-static [data-rise-copy] {
+  transition: opacity 400ms var(--rise-ease-out);
+}
+
+html.rise-watch .rise-cover,
+html.rise-watch [data-rise-copy] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 400ms var(--rise-ease-out),
+    visibility 0s linear 400ms;
+}
+
+/* The arc waits for rise.js to draw it */
+html.rise-arc-wait:not(.rise-failsafe) [data-rise-arc] {
+  opacity: 0;
+}
+
+/* Without JavaScript the cover image simply fills the film band */
+.rise-film__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   5. The cover (only once rise.js has laid it out)
+   -------------------------------------------------------------------------- */
+.rise-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rise-cover__ground {
+  fill: var(--rise-black);
+}
+
+/* The arc: one thin Ember line, hottest on the centre axis. The glow is two
+   wider, fainter strokes, not a blur, so nothing is re-blurred as it moves. */
+.rise-cover__arc {
+  fill: none;
+  stroke: url(#rise-arc-stroke);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rise-cover__arc--core {
+  stroke-width: 1.5px;
+}
+
+.rise-cover__arc--soft {
+  stroke-width: 5px;
+  opacity: 0.22;
+}
+
+.rise-cover__arc--wide {
+  stroke-width: 14px;
+  opacity: 0.08;
+}
+
+.rise-cover__the {
+  fill: var(--rise-ivory);
+}
+
+html.rise-live .rise-cover {
+  display: block;
+}
+
+html.rise-open .rise-cover {
+  visibility: hidden;
+}
+
+/* With the wordmark drawn, the real title is for screen readers only */
+html.rise-live .rise-hero__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Stacked layout: room above the band for THE, measured by rise.js */
+html.rise-live .rise-film {
+  margin-top: var(--rise-the-space, 0px);
+}
+
+/* --------------------------------------------------------------------------
+   6. Buttons
+   -------------------------------------------------------------------------- */
+.rise-btn,
+.rise-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border: 1px solid var(--rise-hairline);
+  border-radius: 2px;
+  color: var(--rise-ivory);
+  background-color: var(--rise-chip);
+  transition:
+    transform 160ms var(--rise-ease-out),
+    border-color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.rise-btn {
+  gap: 10px;
+  padding: 0 20px 0 16px;
+  font-family: var(--rise-body);
+  font-size: var(--rise-t-button);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.rise-icon-btn {
+  width: 48px;
+  padding: 0;
+}
+
+.rise-btn:active,
+.rise-icon-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rise-btn:hover,
+  .rise-icon-btn:hover {
+    border-color: var(--rise-ivory);
+  }
+}
+
+/* One icon family: 24 box, 1.5 stroke, round joins */
+.rise-btn svg,
+.rise-icon-btn svg {
+  flex: none;
+  width: 22px;
+  max-width: none;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Two-state icon buttons swap their drawing on aria-pressed */
+.rise-icon-btn [data-on],
+.rise-icon-btn[aria-pressed="true"] [data-off] {
+  display: none;
+}
+
+.rise-icon-btn[aria-pressed="true"] [data-on] {
+  display: block;
+}
+
+.rise-icon-btn[hidden],
+.rise-bar[hidden] {
+  display: none;
+}
+
+/* The sound button draws a speaker, or a silenced speaker while the sound
+   is on (its label then reads "Sound off": what pressing it will do) */
+.rise-btn [data-icon-off],
+.rise-btn[data-sound="on"] [data-icon-on] {
+  display: none;
+}
+
+.rise-btn[data-sound="on"] [data-icon-off] {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   7. The control bar of the gallery's full-size view: previous and next at
+   the bottom left, close at the bottom right
+   -------------------------------------------------------------------------- */
+.rise-bar {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 20px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.rise-bar__group {
+  display: flex;
+  gap: 10px;
+}
+
+.rise-bar .rise-icon-btn {
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   8. Desktop composition (DESIGN.md 3.1): the I stands on the centre axis,
+   the wordmark sits right of centre, the words hang in a left column.
+   rise.js measures the wordmark and writes these custom properties on the
+   stage: --rise-left (R's left edge), --rise-top, --rise-base (baseline),
+   --rise-axis (the I's centre), --rise-col (left column width).
+   -------------------------------------------------------------------------- */
+@media (min-width: 1100px) and (min-aspect-ratio: 6 / 5) {
+  .page-rise {
+    --rise-pad: 48px;
+  }
+
+  .rise-hero {
+    --rise-pin: 220vh;
+  }
+
+  @supports (height: 100svh) {
+    .rise-hero {
+      --rise-pin: 220svh;
+    }
+  }
+
+  html.rise-live .rise-hero__stage {
+    display: block;
+    padding: 0;
+  }
+
+  html.rise-live .rise-film {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+
+  html.rise-live .rise-hero__credits,
+  html.rise-live .rise-hero__tagline,
+  html.rise-live .rise-hero__detail,
+  html.rise-live .rise-hero__actions,
+  html.rise-live .rise-hero__cue {
+    position: absolute;
+    padding: 0;
+  }
+
+  /* Left column: credits hang from the top of RISE ... */
+  html.rise-live .rise-hero__credits {
+    top: var(--rise-top);
+    left: var(--rise-pad);
+    width: var(--rise-col);
+    margin-top: -0.3em; /* cap top of the first line meets the top of RISE */
+  }
+
+  /* ... the tagline sits on its baseline ... */
+  html.rise-live .rise-hero__tagline {
+    bottom: calc(100% - var(--rise-base));
+    left: var(--rise-pad);
+    width: var(--rise-col);
+    margin-bottom: -0.33em; /* last baseline meets the baseline of RISE */
+  }
+
+  /* ... date and venue follow below it */
+  html.rise-live .rise-hero__detail {
+    top: calc(var(--rise-base) + 18px);
+    left: var(--rise-pad);
+    width: var(--rise-col);
+  }
+
+  /* The button aligns to the R's left edge */
+  html.rise-live .rise-hero__actions {
+    top: calc(var(--rise-base) + 22px);
+    left: var(--rise-left);
+  }
+
+  /* The scroll cue centres under the I, level with the button */
+  html.rise-live .rise-hero__cue {
+    top: calc(var(--rise-base) + 22px);
+    left: calc(var(--rise-axis) + var(--rise-cue-shift, 0px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 0;
+    height: 48px;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. No pin and no scale: reduced motion, Save-Data, very short viewports,
+   and any visit where rise.js has not run
+   -------------------------------------------------------------------------- */
+html.rise-static .rise-hero,
+html:not(.rise-live) .rise-hero {
+  height: auto;
+}
+
+html.rise-static .rise-hero__stage,
+html:not(.rise-live) .rise-hero__stage {
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+}
+
+@supports (height: 100svh) {
+  html.rise-static .rise-hero__stage,
+  html:not(.rise-live) .rise-hero__stage {
+    min-height: 100svh;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Start states. Only ever under html.js-ready, and always released by
+   rise-failsafe after 2 seconds.
+   -------------------------------------------------------------------------- */
+
+/* Until the cover is laid out, hold the stage as plain Ballroom black
+   instead of flashing the fallback layout */
+html.js-ready:not(.rise-live):not(.rise-failsafe) .rise-hero__stage > * {
+  visibility: hidden;
+}
+
+/* The words wait for the letters to land (opacity only, no movement) */
+html.js-ready:not(.rise-lite):not(.rise-in):not(.rise-failsafe) [data-rise-in] {
+  opacity: 0;
+}
+
+html.js-ready:not(.rise-settled) [data-rise-in] {
+  transition: opacity 400ms var(--rise-ease-out);
+}
+
+html.rise-failsafe [data-rise-in] {
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   SECTIONS 2 TO 8
+   Everything below is laid out and fully visible without JavaScript and
+   under reduced motion. rise.js only adds movement on top.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   11. Shared pieces
+   -------------------------------------------------------------------------- */
+.page-rise {
+  --rise-gutter: 20px;                              /* side margin */
+  --rise-space: clamp(5.5rem, 3.2rem + 9.5vw, 11rem); /* between sections */
+  --rise-keyline: rgba(243, 239, 232, 0.22);        /* placeholder dashes */
+  --ring-w: 240px;                                  /* gallery slot */
+  --ring-h: 160px;
+}
+
+@media (min-width: 700px) {
+  .page-rise {
+    --rise-gutter: 32px;
+    --ring-w: 300px;
+    --ring-h: 200px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .page-rise {
+    --rise-gutter: 48px;
+    --ring-w: 420px;
+    --ring-h: 280px;
+  }
+}
+
+/* The 1200px content box, centred on the page's axis */
+.rise-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, calc(100% - 2 * var(--rise-gutter)));
+  margin-inline: auto;
+}
+
+.rise-heading {
+  max-width: 18ch;
+  font-family: var(--rise-display);
+  font-size: var(--rise-t-heading);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--rise-ivory);
+}
+
+.rise-sub {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  font-size: var(--rise-t-body);
+  line-height: 1.6;
+  color: var(--rise-ivory);
+}
+
+.rise-hint {
+  max-width: 36rem;
+  margin-top: 0.75rem;
+  font-size: var(--rise-t-caption);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--rise-smoke);
+}
+
+/* Read out, never shown */
+.rise-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A real photograph fills its slot */
+.rise-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The marked placeholder (DESIGN.md section 6): Raised ground, a dashed
+   keyline, one rising diagonal, and a label saying what goes here. Dashes
+   appear nowhere else on the page, so a dashed line always means
+   "not final". It fills its slot, so the slot keeps its final shape. */
+.rise-ph {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-color: var(--rise-raised);
+}
+
+.rise-ph::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed var(--rise-keyline);
+  /* "to bottom right" draws its mid-line from the bottom-left corner to
+     the top-right one: the diagonal rises */
+  background-image: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 0.5px),
+    var(--rise-keyline) calc(50% - 0.5px),
+    var(--rise-keyline) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+
+.rise-ph__label {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  max-width: calc(100% - 44px);
+  padding: 2px 6px 2px 0;
+  font-family: var(--rise-body);
+  font-size: var(--rise-t-slot);
+  font-style: normal;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: none;
+  color: var(--rise-smoke);
+  background-color: var(--rise-raised);
+}
+
+/* The arc and the Glow, where they appear below the hero */
+.rise-light {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rise-light__glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(1200px, 130vw);
+  max-width: none;
+  height: clamp(360px, 46vw, 620px);
+  margin-left: calc(min(1200px, 130vw) / -2);
+}
+
+.rise-arc {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: max(5.3vw, 28px); /* how far the arc falls by the screen edges */
+  overflow: visible;
+}
+
+.rise-arc__line {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rise-arc__line--core {
+  stroke-width: 1.5px;
+}
+
+.rise-arc__line--soft {
+  stroke-width: 5px;
+  opacity: 0.22;
+}
+
+.rise-arc__line--wide {
+  stroke-width: 14px;
+  opacity: 0.08;
+}
+
+/* Buttons at the Close */
+.rise-btn--primary,
+.rise-btn--outline {
+  padding: 0 26px;
+  transition:
+    transform 160ms var(--rise-ease-out),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.rise-btn--primary {
+  border-color: var(--rise-ember);
+  color: var(--rise-black);
+  background-color: var(--rise-ember);
+}
+
+.rise-btn--outline {
+  border-color: var(--rise-ivory);
+  background-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rise-btn--primary:hover {
+    border-color: var(--rise-ivory);
+    background-color: var(--rise-ivory);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Prologue: a Ballroom black sheet that slides up over the film
+   -------------------------------------------------------------------------- */
+.rise-prologue {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--rise-space) calc(var(--rise-space) / 2);
+  background-color: var(--rise-black);
+}
+
+/* While the hero is pinned, the sheet starts one screen early so it
+   travels over the stage instead of arriving after it */
+html.rise-live:not(.rise-static) .rise-prologue {
+  margin-top: -100vh;
+}
+
+@supports (height: 100svh) {
+  html.rise-live:not(.rise-static) .rise-prologue {
+    margin-top: -100svh;
+  }
+}
+
+.rise-prologue__grid {
+  display: grid;
+  row-gap: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+
+.rise-prologue__line {
+  max-width: none;
+  font-family: var(--rise-human);
+  font-size: var(--rise-t-human-lg);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  color: var(--rise-ivory);
+}
+
+.rise-prologue__line + .rise-prologue__line {
+  margin-top: 0.3em;
+}
+
+.rise-prologue__line--ember {
+  color: var(--rise-ember);
+}
+
+.rise-prologue__body p {
+  max-width: 62ch;
+  font-size: var(--rise-t-body-lg);
+  line-height: 1.65;
+  color: var(--rise-ivory);
+}
+
+.rise-prologue__body p + p {
+  margin-top: 1.4em;
+}
+
+.rise-prologue__body .rise-prologue__last {
+  margin-top: 2.6rem; /* one extra line of space sets it apart */
+  font-family: var(--rise-human);
+  font-size: var(--rise-t-human);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* The photograph: the group on stage, whole, at its own 3:2 shape;
+   corners as square as the rest of the page (2px, like the buttons); an
+   ember glow behind its bottom edge. */
+.rise-prologue__photo {
+  position: relative;
+  margin: 0;
+}
+
+.rise-prologue__photo::before {
+  content: "";
+  position: absolute;
+  right: -14%;
+  bottom: -72px;
+  left: -14%;
+  height: 210px;
+  background-image: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(242, 106, 33, 0.3),
+    rgba(58, 28, 12, 0.6) 38%,
+    rgba(58, 28, 12, 0) 72%
+  );
+  pointer-events: none;
+}
+
+.rise-prologue__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--rise-raised);
+}
+
+.rise-prologue__frame img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* With rise.js running (and no reduced motion) the photograph is 6%
+   taller than its frame (19px on a desktop, 14px on a phone) and slides
+   that far inside it as the page moves, so it travels very slightly slower
+   than the page. Transform only. 6% is as far as it can go with all five
+   people whole: their feet are 8% above the photograph's bottom edge. */
+.rise-prologue__frame.is-drifting img {
+  height: 106%;
+  transform: translateY(-5.66%);
+}
+
+@media (min-width: 900px) {
+  .rise-prologue__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  .rise-prologue__lines {
+    grid-column: 1 / -1;
+  }
+
+  /* The left half. It holds its place under the header while the body
+     copy beside it scrolls, wherever the copy is the taller of the two.
+     Its top edge meets the top of the first line of copy. */
+  .rise-prologue__photo {
+    position: -webkit-sticky;
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    grid-column: 1 / 7;
+    margin-top: calc(var(--rise-t-body-lg) * 0.47);
+  }
+
+  .rise-prologue__body {
+    grid-column: 7 / 13;
+  }
+}
+
+@media (min-width: 1100px) {
+  .rise-prologue__lines {
+    grid-column: 2 / 10;
+  }
+
+  .rise-prologue__photo {
+    grid-column: 2 / 7;
+  }
+
+  /* The body hangs just right of the centre axis */
+  .rise-prologue__body {
+    grid-column: 7 / 12;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. The night in numbers: set like end credits
+   -------------------------------------------------------------------------- */
+.rise-numbers {
+  padding-block: calc(var(--rise-space) / 2);
+}
+
+.rise-numbers__list {
+  display: grid;
+  row-gap: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  list-style: none;
+}
+
+.rise-number__figure {
+  /* The widest figure, "₹1 Lakh Cr+", is 4.7 times as wide as its type
+     size. The size gives way before that figure can leave its column. */
+  --figure-room: calc(100vw - 2 * var(--rise-gutter));
+  max-width: none;
+  font-family: var(--rise-display);
+  font-size: min(var(--rise-t-figure), calc(var(--figure-room) / 4.75));
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--rise-ivory);
+}
+
+.rise-number__plus {
+  color: var(--rise-amber);
+}
+
+.rise-number__caption {
+  max-width: 21rem;
+  margin-top: 0.75rem;
+  font-size: var(--rise-t-caption);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--rise-smoke);
+}
+
+@media (min-width: 1100px) {
+  /* Figures end 24px left of the centre axis; captions start 24px right
+     of it, on the figure's baseline */
+  .rise-number {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: baseline;
+  }
+
+  .rise-number__figure {
+    --figure-room: calc(min(1200px, 100vw - 2 * var(--rise-gutter)) / 2 - 24px);
+    display: flex;
+    justify-content: flex-end; /* a wide figure grows leftwards, not across the axis */
+  }
+
+  .rise-number__caption {
+    margin-top: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. The evening: four movements, set like a concert programme
+   Default: a plain vertical sequence (phones, reduced motion, no JS).
+   -------------------------------------------------------------------------- */
+.rise-evening {
+  padding-block: calc(var(--rise-space) / 2);
+}
+
+.rise-evening__track {
+  display: grid;
+  row-gap: clamp(3.5rem, 2.4rem + 4.6vw, 6rem);
+  width: min(1200px, calc(100% - 2 * var(--rise-gutter)));
+  margin: clamp(2.5rem, 1.8rem + 3vw, 4.5rem) auto 0;
+  list-style: none;
+}
+
+.rise-movement {
+  display: grid;
+  row-gap: 1.75rem;
+}
+
+.rise-movement__numeral {
+  max-width: none;
+  font-family: var(--rise-human);
+  font-size: var(--rise-t-numeral);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.8;
+  color: var(--rise-ivory);
+}
+
+.rise-movement__title {
+  margin-top: 1.25rem;
+  font-family: var(--rise-display);
+  font-size: var(--rise-t-card-title);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--rise-ivory);
+}
+
+.rise-movement__text {
+  max-width: 34rem;
+  margin-top: 0.75rem;
+  font-size: var(--rise-t-body);
+  line-height: 1.6;
+  color: var(--rise-ivory);
+}
+
+.rise-movement__photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+/* An upright photograph that must be seen whole keeps its own shape */
+.rise-movement__photo.rise-photo-slot--tall {
+  aspect-ratio: 4 / 5;
+}
+
+/* A movement with no photograph: on phones the slot is left out; from
+   700px the numeral itself stands in the slot, as large as it allows. */
+.rise-movement--plain .rise-movement__photo {
+  display: none;
+}
+
+.rise-movement__big {
+  font-family: var(--rise-human);
+  font-size: clamp(11rem, 26vw, 19rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.8;
+  color: var(--rise-ivory);
+}
+
+@media (min-width: 700px) {
+  .rise-movement--plain .rise-movement__photo {
+    display: grid;
+    place-items: center;
+    overflow: visible;
+  }
+
+  .rise-movement--plain .rise-movement__numeral {
+    display: none;
+  }
+
+  .rise-movement--plain .rise-movement__title {
+    margin-top: 0;
+  }
+}
+
+.rise-evening__index {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .rise-movement {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: end;
+  }
+}
+
+/* Desktop: the stage is pinned and the movements travel sideways in depth.
+   rise.js adds rise-coverflow and writes each movement's transform. */
+html.rise-coverflow .rise-evening {
+  height: 262vh; /* one screen, then pinned for 162%: 54% a movement */
+  padding-block: 0;
+}
+
+html.rise-coverflow .rise-evening__stage {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-top: calc(var(--header-height) + clamp(24px, 5vh, 56px));
+  padding-bottom: clamp(12px, 2.4vh, 28px);
+  overflow: hidden;
+}
+
+html.rise-coverflow .rise-evening .rise-heading {
+  max-width: none;
+}
+
+html.rise-coverflow .rise-evening__track {
+  position: relative;
+  display: block;
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  perspective: 1600px;
+}
+
+html.rise-coverflow .rise-movement {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 56px;
+  align-items: center;
+  width: 880px;
+  height: -moz-fit-content;
+  height: fit-content;
+  margin: auto 0 auto -440px;
+  transition-property: none;
+}
+
+html.rise-coverflow .rise-movement__photo {
+  width: auto;
+  height: min(420px, calc(100vh - 400px));
+  aspect-ratio: 4 / 5;
+}
+
+/* The programme index: the numerals, centred on the axis */
+html.rise-coverflow .rise-evening__index {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: 4px;
+}
+
+.rise-evening__mark {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 10px;
+  font-family: var(--rise-human);
+  font-size: 1.625rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--rise-smoke);
+  transition: color 200ms ease;
+}
+
+.rise-evening__mark[aria-current="true"] {
+  color: var(--rise-ivory);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rise-evening__mark:hover {
+    color: var(--rise-ivory);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. On stage
+   Phones: a programme listing, small photo left and words right.
+   From 700px: cards on the 12-column grid, the photo filling the card.
+   -------------------------------------------------------------------------- */
+.rise-onstage {
+  padding-block: calc(var(--rise-space) / 2);
+}
+
+.rise-speakers {
+  display: grid;
+  row-gap: 24px;
+  margin-top: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  list-style: none;
+}
+
+.rise-speaker__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: center;
+}
+
+.rise-speaker__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.rise-speaker__glare {
+  display: none;
+}
+
+.rise-speaker__role {
+  max-width: none;
+  font-family: var(--rise-human);
+  font-size: var(--rise-t-human);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--rise-ivory);
+}
+
+.rise-speaker__name {
+  margin-top: 0.3rem;
+  font-family: var(--rise-display);
+  font-size: var(--rise-t-card-title);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--rise-ivory);
+}
+
+.rise-speaker__title {
+  max-width: none;
+  margin-top: 0.4rem;
+  font-size: var(--rise-t-caption);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--rise-smoke);
+}
+
+/* In the small listing photo the placeholder marks tuck in closer */
+.rise-speaker__photo .rise-ph::before {
+  inset: 6px;
+}
+
+.rise-speaker__photo .rise-ph__label {
+  top: 11px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 700px) {
+  .rise-speakers {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .rise-speaker {
+    grid-column: span 4;
+    perspective: 1000px;
+  }
+
+  .rise-speaker--wide {
+    grid-column: span 8;
+  }
+
+  .rise-speaker__card {
+    display: block;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  /* The panel's card is as tall as the host's beside it */
+  .rise-speaker--wide .rise-speaker__card {
+    aspect-ratio: auto;
+  }
+
+  .rise-speaker__photo {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  /* A darkening at the foot of a real photograph, so the words read */
+  .rise-speaker__photo:has(img)::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background-image: linear-gradient(to bottom, rgba(10, 8, 6, 0), rgba(10, 8, 6, 0.9));
+  }
+
+  .rise-speaker__photo .rise-ph::before {
+    inset: 12px;
+  }
+
+  .rise-speaker__photo .rise-ph__label {
+    top: 20px;
+    left: 22px;
+    max-width: calc(100% - 44px);
+    font-size: var(--rise-t-slot);
+    letter-spacing: 0.04em;
+  }
+
+  .rise-speaker__words {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+  }
+
+  /* The glare: a soft Amber light that follows the cursor (rise.js) */
+  .rise-speaker__glare {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 80%;
+    aspect-ratio: 1;
+    margin: -40% 0 0 -40%;
+    border-radius: 50%;
+    background-image: radial-gradient(closest-side, rgba(245, 160, 74, 0.2), rgba(245, 160, 74, 0));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. The Rise Awards
+   Each card is a button that turns over. The top award is two by two.
+   With all 17 cards the grid fills exactly at five, four and two columns;
+   with the 13 drawn now it fills exactly at four and two, so rise.js
+   keeps it to four columns on wide screens.
+   -------------------------------------------------------------------------- */
+.rise-awards {
+  position: relative;
+  padding-block: calc(var(--rise-space) / 2 + max(5.3vw, 28px) + 40px) calc(var(--rise-space) / 2);
+}
+
+/* The still arc peaks on the centre axis, just above the heading */
+.rise-light--awards .rise-arc {
+  top: calc(var(--rise-space) / 2);
+}
+
+.rise-light--awards .rise-light__glow {
+  top: calc(var(--rise-space) / 2 - 80px);
+}
+
+/* Two lines on a wide screen, as drawn in DESIGN.md 3.6 */
+.rise-awards .rise-heading {
+  max-width: 14em;
+}
+
+/* The hint belongs to the cards: it sits on their left edge, just above
+   the first row, at reading size. */
+.rise-awards__intro .rise-hint {
+  max-width: none;
+  margin-top: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+  font-size: var(--rise-t-body);
+  color: var(--rise-ivory);
+}
+
+.rise-awards__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 0.875rem;
+  list-style: none;
+}
+
+.rise-award {
+  aspect-ratio: 4 / 5;
+}
+
+.rise-award--top {
+  grid-column: span 2;
+  aspect-ratio: 1 / 1;
+}
+
+.rise-award__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  perspective: 900px;
+  transition: transform 120ms var(--rise-ease-out);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.rise-award__btn:active {
+  transform: scale(0.98);
+}
+
+/* The card leans toward the cursor (rise.js writes the transform) ... */
+.rise-award__lean {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+/* ... and inside that it turns over */
+.rise-award__inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 350ms var(--rise-ease-in-out); /* turning back */
+}
+
+.rise-award--top .rise-award__inner {
+  transition-duration: 400ms;
+}
+
+.rise-award__btn[aria-pressed="true"] .rise-award__inner {
+  transform: rotateY(180deg);
+  transition-duration: 450ms; /* turning over */
+}
+
+.rise-award--top .rise-award__btn[aria-pressed="true"] .rise-award__inner {
+  transition-duration: 550ms;
+}
+
+/* A cursor resting on a card turns it over as well (rise.js adds is-peek
+   after a moment, so the front's own hover is seen first) */
+.rise-award__btn.is-peek .rise-award__inner {
+  transform: rotateY(180deg);
+  transition-duration: 450ms;
+}
+
+.rise-award--top .rise-award__btn.is-peek .rise-award__inner {
+  transition-duration: 550ms;
+}
+
+.rise-award__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* The front: a plaque under stage light. From the back of the stack to the
+   front: the Raised ground; the winner's own photograph, blurred until it
+   is a shape and warm light and no face; a shade that holds it at about a
+   quarter of its brightness; an ember glow rising from the foot; the band
+   of light; then the trophy mark, the award and the turn button. */
+.rise-award__front {
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 14px;
+  border-top: 1px solid var(--rise-hairline);
+  background-color: var(--rise-raised);
+}
+
+.rise-award__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rise-award__blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(24px) saturate(0.35);
+  transform: scale(1.1); /* the soft edge of the blur stays outside the card */
+}
+
+.rise-award--top .rise-award__blur {
+  filter: blur(36px) saturate(0.35); /* a bigger card: the same softness */
+}
+
+.rise-award__shade {
+  position: absolute;
+  inset: 0;
+  background-color: var(--rise-black);
+  opacity: 0.75;
+  transition: opacity 250ms ease;
+}
+
+.rise-award__ember {
+  position: absolute;
+  inset: 35% -20% 0;
+  background-image: radial-gradient(
+    ellipse 60% 100% at 50% 100%,
+    rgba(242, 106, 33, 0.34),
+    rgba(242, 106, 33, 0.12) 45%,
+    rgba(242, 106, 33, 0) 72%
+  );
+}
+
+.rise-award--top .rise-award__ember {
+  inset: 25% -10% 0;
+  background-image: radial-gradient(
+    ellipse 62% 100% at 50% 100%,
+    rgba(242, 106, 33, 0.5),
+    rgba(242, 106, 33, 0.18) 45%,
+    rgba(242, 106, 33, 0) 74%
+  );
+}
+
+/* The band of light. rise.js makes this piece as wide as the whole grid
+   and sets it where the grid's left edge is, so every card shows its own
+   slice of one band; it then crosses once (transform only). */
+.rise-award__sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(
+    105deg,
+    rgba(255, 233, 204, 0) 41%,
+    rgba(255, 233, 204, 0.17) 50%,
+    rgba(255, 233, 204, 0) 59%
+  );
+  opacity: 0;
+}
+
+/* --rise-sweep (rise.js) is how far the band must stand to either side to
+   be clear of the grid: half the grid's width, plus its slant, plus half
+   its own width */
+.rise-awards__grid.is-lit .rise-award__sweep {
+  animation: rise-award-sweep 1400ms ease-in-out 200ms 1 both;
+}
+
+@keyframes rise-award-sweep {
+  from {
+    opacity: 1;
+    transform: translateX(calc(-1 * var(--rise-sweep, 100%)));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(var(--rise-sweep, 100%));
+  }
+}
+
+/* The top award: a thin Amber line draws itself once round the card, from
+   the top left, as the awards come into view. Four lines, each growing
+   along its own length (transform only). */
+.rise-award__line {
+  position: absolute;
+  background-color: var(--rise-amber);
+  opacity: 0.85;
+  transition: transform 320ms linear;
+}
+
+.rise-award__line--top,
+.rise-award__line--bottom {
+  right: 0;
+  left: 0;
+  height: 1px;
+  transform: scaleX(0);
+}
+
+.rise-award__line--left,
+.rise-award__line--right {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: scaleY(0);
+}
+
+.rise-award__line--top {
+  top: 0;
+  transform-origin: left;
+  transition-delay: 300ms;
+}
+
+.rise-award__line--right {
+  right: 0;
+  transform-origin: top;
+  transition-delay: 620ms;
+}
+
+.rise-award__line--bottom {
+  bottom: 0;
+  transform-origin: right;
+  transition-delay: 940ms;
+}
+
+.rise-award__line--left {
+  left: 0;
+  transform-origin: bottom;
+  transition-delay: 1260ms;
+}
+
+.rise-awards__grid.is-lit .rise-award__line {
+  transform: none;
+}
+
+.rise-award__mark {
+  position: relative;
+  flex: none;
+  width: 20px;
+  max-width: none;
+  height: 20px;
+  margin-bottom: 8px;
+  fill: none;
+  stroke: var(--rise-amber);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rise-award--top .rise-award__mark {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 12px;
+}
+
+.rise-award__category {
+  position: relative;
+  font-family: var(--rise-display);
+  font-size: var(--rise-t-award);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--rise-ivory);
+}
+
+.rise-award--top .rise-award__category {
+  max-width: 11ch;
+  font-size: var(--rise-t-award-top);
+  line-height: 1;
+  letter-spacing: 0.015em;
+}
+
+/* The turn button, bottom right: a ring with the turn mark. It belongs to
+   the card's own button, so it is read out with it. With a cursor on the
+   card it opens out to the left to read "Reveal" (opacity and transform
+   only: the wider pill is already there, unseen). */
+.rise-award__cue {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: flex-end;
+  height: 32px;
+  margin-top: 10px;
+  padding-left: 12px;
+  color: var(--rise-ivory);
+}
+
+.rise-award__cue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(243, 239, 232, 0.4);
+  border-radius: 16px;
+  background-color: var(--rise-chip);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.rise-award__cue-word {
+  position: relative;
+  padding-right: 6px;
+  font-family: var(--rise-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms var(--rise-ease-out);
+}
+
+.rise-award__cue svg {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  max-width: none;
+  height: 32px;
+  padding: 7px;
+  border: 1px solid rgba(243, 239, 232, 0.4);
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background-color: var(--rise-chip);
+}
+
+.rise-award--top .rise-award__cue {
+  height: 40px;
+  padding-left: 16px;
+}
+
+.rise-award--top .rise-award__cue::before {
+  border-radius: 20px;
+}
+
+.rise-award--top .rise-award__cue svg {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+}
+
+.rise-award--top .rise-award__cue-word {
+  font-size: var(--rise-t-button);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* A hint of what is behind: the photograph comes up a little */
+  .rise-award__btn:hover .rise-award__shade {
+    opacity: 0.6;
+  }
+
+  .rise-award__btn:hover .rise-award__cue::before,
+  .rise-award__btn:hover .rise-award__cue-word {
+    opacity: 1;
+  }
+
+  .rise-award__btn:hover .rise-award__cue-word {
+    transform: none;
+  }
+
+  .rise-award__btn:hover .rise-award__cue svg {
+    border-color: transparent;
+    background-color: transparent;
+  }
+}
+
+.rise-award__back {
+  color: var(--rise-ivory);
+  background-color: var(--rise-glow);
+  transform: rotateY(180deg);
+}
+
+/* The page's only Ember surface */
+.rise-award--top .rise-award__back {
+  color: var(--rise-black);
+  background-color: var(--rise-ember);
+}
+
+/* The words take the room they need (the award, the winner, the company);
+   the photograph has the rest of the card. Neither depends on the image,
+   so nothing moves when a photograph arrives. */
+.rise-award__photo {
+  position: relative;
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* A winner with no photograph: initials in a ring, where the photo would be */
+.rise-award__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  height: 64%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(243, 239, 232, 0.55);
+  border-radius: 50%;
+  font-family: var(--rise-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--rise-ivory);
+  transform: translate(-50%, -50%);
+}
+
+.rise-award__words {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 14px 14px;
+}
+
+/* The award, named again beside its winner */
+.rise-award__again {
+  font-size: var(--rise-t-slot);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  color: rgba(243, 239, 232, 0.82);
+}
+
+.rise-award--top .rise-award__again {
+  font-size: var(--rise-t-caption);
+  color: var(--rise-black);
+}
+
+.rise-award__winner {
+  font-family: var(--rise-human);
+  font-size: var(--rise-t-winner);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.rise-award--top .rise-award__winner {
+  font-size: var(--rise-t-winner-top);
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+}
+
+.rise-award__company {
+  font-size: var(--rise-t-caption);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.rise-awards__footer {
+  max-width: none;
+  margin-top: clamp(2.5rem, 2rem + 2.4vw, 4rem);
+  font-family: var(--rise-human);
+  font-size: var(--rise-t-human);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--rise-ivory);
+}
+
+@media (min-width: 700px) {
+  .rise-awards__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .rise-award--top {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  .rise-award__front {
+    padding: 20px;
+  }
+
+  .rise-award__words {
+    padding: 12px 20px 20px;
+  }
+
+  .rise-award__again {
+    font-size: 0.8125rem;
+  }
+
+  .rise-award--top .rise-award__again {
+    font-size: var(--rise-t-body);
+  }
+}
+
+/* Five columns only when the cards fill them exactly (rise.js decides) */
+@media (min-width: 1280px) {
+  .rise-awards__grid--five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Reduced motion: the two faces crossfade instead of turning */
+html.rise-reduced .rise-award__inner {
+  transform: none !important;
+}
+
+html.rise-reduced .rise-award__back {
+  opacity: 0;
+  transform: none;
+  transition: opacity 150ms ease !important;
+}
+
+html.rise-reduced .rise-award__btn[aria-pressed="true"] .rise-award__back {
+  opacity: 1;
+}
+
+html.rise-reduced .rise-award__btn.is-peek .rise-award__back {
+  opacity: 1;
+}
+
+/* No band of light, and the top award's line is simply there */
+html.rise-reduced .rise-award__sweep {
+  display: none;
+}
+
+html.rise-reduced .rise-award__line {
+  transform: none;
+  transition: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   17. The gallery: a ring of photographs seen from inside
+   rise.js draws the slots, sets the perspective from the slot size and
+   writes the ring's rotation. Sideways drags turn it; the page still
+   scrolls vertically through it.
+   -------------------------------------------------------------------------- */
+.rise-gallery {
+  padding-block: calc(var(--rise-space) / 2);
+}
+
+.rise-ring {
+  position: relative;
+  height: calc(var(--ring-h) * 1.6);
+  margin-top: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.rise-ring.is-dragging {
+  cursor: grabbing;
+}
+
+/* The turning layer stands at the ring's centre, in front of the far
+   photos, so it must not take their taps */
+.rise-ring__spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.rise-ring__slot {
+  pointer-events: auto;
+}
+
+.rise-ring__slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: var(--ring-w);
+  height: var(--ring-h);
+  margin: calc(var(--ring-h) / -2) 0 0 calc(var(--ring-w) / -2);
+  overflow: hidden;
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The slot clips its photograph, and its neighbours sit 16px away in the
+   ring, so the focus ring is drawn inside the slot, above the photograph. */
+.rise-ring__slot:focus-visible {
+  outline: none;
+}
+
+.rise-ring__slot:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--rise-ember);
+  pointer-events: none;
+}
+
+.rise-ring__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* The full-size view */
+html.rise-lock {
+  overflow: hidden;
+}
+
+.rise-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--rise-ivory);
+  background-color: transparent;
+  overscroll-behavior: contain;
+}
+
+.rise-lightbox:not([open]) {
+  display: none;
+}
+
+.rise-lightbox::backdrop {
+  background-color: transparent;
+}
+
+.rise-lightbox__ground {
+  position: absolute;
+  inset: 0;
+  background-color: var(--rise-black);
+}
+
+.rise-lightbox__frame {
+  position: absolute;
+  inset: 0;
+  width: min(92vw, (100vh - 176px) * 1.5, 1320px);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin: auto;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@supports (height: 100dvh) {
+  .rise-lightbox__frame {
+    width: min(92vw, (100dvh - 176px) * 1.5, 1320px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. Close: the only centred text on the page. The arc rises here.
+   -------------------------------------------------------------------------- */
+/* Below the sign-off: the site footer starts its own words 64px under
+   its top rule. Together the two make one section gap (--rise-space), and
+   never less than half a gap above the rule. */
+.rise-close {
+  position: relative;
+  padding-block: calc(var(--rise-space) / 2 + max(5.3vw, 28px) + 56px)
+    max(calc(var(--rise-space) / 2), calc(var(--rise-space) - 64px));
+  overflow: hidden;
+  text-align: center;
+}
+
+.rise-light--close .rise-arc {
+  top: calc(var(--rise-space) / 2);
+}
+
+.rise-light--close .rise-light__glow {
+  top: calc(var(--rise-space) / 2 - 60px);
+}
+
+.rise-close__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rise-close .rise-heading {
+  max-width: 13ch;
+}
+
+.rise-close__body {
+  max-width: 36rem; /* six columns */
+  margin-top: 1.4em;
+  font-size: var(--rise-t-body-lg);
+  line-height: 1.65;
+  color: var(--rise-ivory);
+}
+
+.rise-close .rise-heading + .rise-close__body {
+  margin-top: 2rem;
+}
+
+.rise-close__human {
+  max-width: none;
+  margin-top: 2.5rem;
+  font-family: var(--rise-human);
+  font-size: var(--rise-t-human);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--rise-ivory);
+}
+
+.rise-close__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 2.5rem;
+}
+
+.rise-close__signoff {
+  display: grid;
+  row-gap: 2px;
+  max-width: none;
+  margin-top: clamp(3.5rem, 2.8rem + 3vw, 5.5rem);
+  font-size: var(--rise-t-credit);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--rise-smoke);
+}
+
+.rise-close__signoff span:first-child {
+  color: var(--rise-ivory);
+}
+
+@media (min-width: 700px) {
+  .rise-close .rise-heading {
+    max-width: none;
+  }
+
+  .rise-close__actions {
+    flex-direction: row;
+    justify-content: center;
+    width: auto;
+  }
+}

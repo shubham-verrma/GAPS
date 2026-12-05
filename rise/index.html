@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- SEO: title and description verbatim from rise/COPY.md -->
+  <title>The Rise 2026 | IamSMEofIndia × GAPS</title>
+  <meta name="description" content="Relive The Rise 2026, the 17th Annual Meet and Awards of IamSMEofIndia with GAPS. 500+ founders from across India, ₹1 Lakh Cr+ of enterprise in one room and 17 Rise Awards at DLF Camellias Club, Gurugram." />
+  <link rel="canonical" href="https://gapsindia.com/rise/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Rise 2026 | IamSMEofIndia × GAPS" />
+  <meta property="og:description" content="Relive The Rise 2026, the 17th Annual Meet and Awards of IamSMEofIndia with GAPS. 500+ founders from across India, ₹1 Lakh Cr+ of enterprise in one room and 17 Rise Awards at DLF Camellias Club, Gurugram." />
+  <meta property="og:url" content="https://gapsindia.com/rise/" />
+  <meta property="og:image" content="https://gapsindia.com/media/rise/og-rise.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://gapsindia.com/media/rise/og-rise.jpg" />
+
+  <!-- Structured data: the event -->
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Event", "name": "The Rise 2026", "description": "Relive The Rise 2026, the 17th Annual Meet and Awards of IamSMEofIndia with GAPS. 500+ founders from across India, ₹1 Lakh Cr+ of enterprise in one room and 17 Rise Awards at DLF Camellias Club, Gurugram.", "startDate": "2026-09-23T17:00:00+05:30", "url": "https://gapsindia.com/rise/", "image": "https://gapsindia.com/media/rise/og-rise.jpg", "location": {"@type": "Place", "name": "The Ballroom, DLF Camellias Club", "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN"}}, "organizer": [{"@type": "Organization", "name": "IamSMEofIndia"}, {"@type": "Organization", "name": "GAPS", "url": "https://gapsindia.com/"}]}
+  </script>
+  <meta name="theme-color" content="#0A0806" />
+
+  <!-- This page is one folder deep: every shared path starts with ../ -->
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+
+  <!-- js-ready stamp + 2 second failsafe.
+       CSS hides animation start states ONLY under html.js-ready. If rise.js
+       has not taken over within 2 seconds (a CDN script failed, a script
+       error), rise-failsafe forces everything visible. rise.js cancels the
+       timer once its intro is running. -->
+  <script>
+    (function (d, w) {
+      var rm = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      d.classList.add("js-ready");
+      if (rm || (c && c.saveData)) d.classList.add("rise-lite");
+      w.__riseFailsafe = setTimeout(function () { d.classList.add("rise-failsafe"); }, 2000);
+    })(document.documentElement, window);
+  </script>
+
+  <!-- Fonts. THE RISE: Anton, Cormorant Garamond italic 400/500, Montserrat
+       400/500/600. The shared GAPS header and footer keep their own faces:
+       Fraunces 500 (wordmark) and Inter. Only Anton is preloaded. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8CSKlv.woff2" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Montserrat:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- The hero's cover image is the first thing on screen (it shows inside
+       the RISE letters), so it is fetched ahead of everything else. -->
+  <link rel="preload" as="image" type="image/webp" href="../media/rise/rise-cover-wide.webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="../media/rise/rise-cover-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />
+
+  <!-- Shared site styles (header, footer, mobile menu), then this page -->
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="rise.css" />
+</head>
+<!-- page-gaps gives the mobile menu its dark theme, as on the home page -->
+<body class="page-gaps page-rise">
+
+  <!-- ======================= HEADER / NAV (shared GAPS header) =======================
+       Same markup as the home page. Held in its over-dark state because the
+       whole page is dark. The home page's booklet ribbon is not carried over. -->
+  <div class="top-stack">
+    <header class="site-header is-over-dark">
+      <div class="container site-header__inner">
+        <!-- On this page the GAPS lockup goes to the GAPS page, same tab -->
+        <a href="https://gapsindia.com/" class="wordmark wordmark--gaps">
+          <span class="wordmark__gaps">GAPS</span>
+          <span class="wordmark__sub">Growth Accelerator Program for SMEs</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <ul class="site-nav__links">
+            <li><a href="https://rajivkchawla.com/" class="site-nav__link">Home</a></li>
+            <li><a href="/" class="site-nav__link">GAPS Program</a></li>
+            <li><a href="https://rajivkchawla.com/events.html" class="site-nav__link">Upcoming Events</a></li>
+            <li><a href="https://rajivkchawla.com/team.html" class="site-nav__link">Team</a></li>
+          </ul>
+        </nav>
+
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+    </header>
+  </div><!-- /.top-stack -->
+
+  <!-- Mobile overlay menu: a sibling of the header, never a child (the
+       header's backdrop-filter would otherwise trap it). Mirrors the desktop
+       nav; the home page's in-page section links are left out. -->
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu__close" type="button" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a href="https://rajivkchawla.com/" class="mobile-menu__link mobile-menu__link--site">Home</a>
+    <a href="/" class="mobile-menu__link mobile-menu__link--site">GAPS Program</a>
+    <a href="https://rajivkchawla.com/events.html" class="mobile-menu__link mobile-menu__link--site">Upcoming Events</a>
+    <a href="https://rajivkchawla.com/team.html" class="mobile-menu__link mobile-menu__link--site">Team</a>
+    <div class="mobile-menu__ctas">
+      <a href="https://feeds.gapsindia.com/service/contact" target="_blank" rel="noopener" class="btn btn--primary">Apply to the next cohort</a>
+      <a href="../GAPS-Brochure.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Download the information booklet</a>
+    </div>
+    <a href="https://rajivkchawla.com/" class="mobile-menu__back">&larr; Back to rajivkchawla.com</a>
+  </div>
+
+  <main class="rise" id="main">
+
+    <!-- ======================= 1. HERO =======================
+         RISE is a window. The film plays behind a Ballroom black cover with
+         RISE knocked out of it, so it shows only through the letters. The
+         tall .rise-hero gives the scroll length; .rise-hero__stage sticks to
+         the viewport while rise.js scales the letters open from the centre
+         of the I. All words are verbatim from rise/COPY.md. -->
+    <section class="rise-hero" data-rise-hero aria-labelledby="rise-title">
+      <div class="rise-hero__stage" data-rise-stage>
+
+        <div class="rise-hero__credits" data-rise-copy data-rise-in>
+          <p class="rise-hero__eyebrow">IamSMEofIndia × GAPS</p>
+          <p class="rise-hero__label">17th Annual Meet &amp; Awards</p>
+        </div>
+
+        <!-- Real text for search engines, screen readers and the no-script
+             view. Once rise.js draws the wordmark it is visually hidden. -->
+        <h1 class="rise-hero__title" id="rise-title">THE RISE</h1>
+
+        <!-- The film, behind the letters. At rest the letters hold the
+             cover image instead (it is in the cover's SVG, below) and
+             nothing of the film is fetched. When the visitor starts to
+             scroll, the whole film starts here from 0:00, silent, and the
+             cover image fades away; it plays once (rise.js; the film's
+             files are in FILM in rise-data.js). -->
+        <div class="rise-film" data-rise-film>
+          <div class="rise-film__frame" data-rise-frame>
+            <video class="rise-film__video" data-rise-video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <!-- Without JavaScript there are no letters: the cover fills the band -->
+            <noscript>
+              <picture>
+                <source media="(max-width: 767px)" srcset="../media/rise/rise-cover-wide.webp" width="1440" height="595" />
+                <img class="rise-film__fallback" src="../media/rise/rise-cover-desktop.webp" width="1920" height="1080" alt="" />
+              </picture>
+            </noscript>
+          </div>
+        </div>
+
+        <!-- The cover: Ballroom black, RISE knocked out through a mask, the
+             ember arc and its glow behind the letters, THE above the R.
+             Letter shapes are Anton's own outlines (font units, baseline at
+             y = 0), so the wordmark never waits for a font to load.
+             The layout script after this section sets every transform. -->
+        <svg class="rise-cover" data-rise-cover width="100%" height="100%" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="rise-glow-fill">
+              <stop offset="0" stop-color="#3A1C0C" />
+              <stop offset="1" stop-color="#3A1C0C" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="rise-arc-stroke" data-rise-arc-gradient gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
+              <stop offset="0" stop-color="#F26A21" stop-opacity="0" />
+              <stop offset="0.22" stop-color="#F26A21" />
+              <stop offset="0.5" stop-color="#F5A04A" />
+              <stop offset="0.78" stop-color="#F26A21" />
+              <stop offset="1" stop-color="#F26A21" stop-opacity="0" />
+            </linearGradient>
+
+            <clipPath id="rise-clip-r"><rect x="60" y="-1800" width="900" height="1820" /></clipPath>
+            <clipPath id="rise-clip-i"><rect x="40" y="-1800" width="384" height="1820" /></clipPath>
+            <clipPath id="rise-clip-s"><rect x="20" y="-1800" width="910" height="1820" /></clipPath>
+            <clipPath id="rise-clip-e"><rect x="60" y="-1800" width="770" height="1820" /></clipPath>
+
+            <!-- The letters only cut through where the film is: the whole
+                 stage on desktop, the film band on phones (set by rise.js) -->
+            <clipPath id="rise-clip-film"><rect data-rise-film-clip x="0" y="0" width="100%" height="100%" /></clipPath>
+
+            <mask id="rise-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+              <rect width="100%" height="100%" fill="#fff" />
+              <g clip-path="url(#rise-clip-film)">
+              <g data-rise-zoom>
+                <g data-rise-letters fill="#000">
+                  <g clip-path="url(#rise-clip-r)"><path data-rise-letter d="M78 0V-1760H618Q753 -1760 822 -1698Q891 -1637 914 -1526Q938 -1416 938 -1267Q938 -1123 902 -1037Q865 -951 764 -918Q847 -901 880 -836Q914 -770 914 -666V0H567V-689Q567 -766 536 -784Q504 -803 434 -803V0ZM436 -1108H521Q594 -1108 594 -1267Q594 -1370 578 -1402Q562 -1434 518 -1434H436Z" /></g>
+                  <g transform="translate(976 0)" clip-path="url(#rise-clip-i)"><path data-rise-letter d="M62 0V-1760H402V0Z" /></g>
+                  <g transform="translate(1440 0)" clip-path="url(#rise-clip-s)"><path data-rise-letter d="M496 16Q255 16 148 -104Q42 -224 42 -486V-658H390V-438Q390 -377 408 -342Q427 -308 473 -308Q521 -308 540 -336Q558 -364 558 -428Q558 -509 542 -564Q526 -618 486 -668Q447 -717 377 -783L219 -933Q42 -1100 42 -1315Q42 -1540 146 -1658Q251 -1776 449 -1776Q691 -1776 792 -1647Q894 -1518 894 -1255H536V-1376Q536 -1412 516 -1432Q495 -1452 460 -1452Q418 -1452 398 -1428Q379 -1405 379 -1368Q379 -1331 399 -1288Q419 -1245 478 -1189L681 -994Q742 -936 793 -872Q844 -807 875 -722Q906 -636 906 -513Q906 -265 814 -124Q723 16 496 16Z" /></g>
+                  <g transform="translate(2385 0)" clip-path="url(#rise-clip-e)"><path data-rise-letter d="M78 0V-1760H782V-1420H436V-1077H768V-746H436V-343H805V0Z" /></g>
+                </g>
+              </g>
+              </g>
+            </mask>
+          </defs>
+
+          <!-- The cover image. It is sized to the box around the RISE
+               letters (not to the screen), so the whole picture reads across
+               the word, and it lies under the ground below, so it shows only
+               through the letters. The layout script after this section
+               sets its file, x, y, width and height: the wide strip under
+               768px, the desktop image above. It fades away when the film
+               starts (rise.js). -->
+          <g data-rise-zoom>
+            <image class="rise-cover__image" data-rise-still data-small="../media/rise/rise-cover-wide.webp" data-large="../media/rise/rise-cover-desktop.webp" preserveAspectRatio="xMidYMid slice" fetchpriority="high" />
+          </g>
+
+          <g mask="url(#rise-mask)">
+            <rect class="rise-cover__ground" width="100%" height="100%" />
+            <g data-rise-zoom>
+              <g data-rise-arc>
+                <circle class="rise-cover__glow" data-rise-glow fill="url(#rise-glow-fill)" />
+                <path class="rise-cover__arc rise-cover__arc--wide" data-rise-arc-path />
+                <path class="rise-cover__arc rise-cover__arc--soft" data-rise-arc-path />
+                <path class="rise-cover__arc rise-cover__arc--core" data-rise-arc-path />
+              </g>
+            </g>
+          </g>
+
+          <g data-rise-zoom data-rise-the>
+            <g class="rise-cover__the" data-rise-the-layout data-rise-in>
+              <path d="M229 0V-1422H20V-1760H790V-1422H581V0Z" />
+              <path transform="translate(892 0)" d="M78 0V-1760H428V-1131H594V-1760H944V0H594V-798H428V0Z" />
+              <path transform="translate(1996 0)" d="M78 0V-1760H782V-1420H436V-1077H768V-746H436V-343H805V0Z" />
+            </g>
+          </g>
+        </svg>
+
+        <p class="rise-hero__tagline" data-rise-copy data-rise-in>Celebrating the People Who Build India.</p>
+
+        <p class="rise-hero__detail" data-rise-copy data-rise-in>
+          <span class="rise-hero__date">23 September 2026</span>
+          <span class="rise-hero__venue">The Ballroom, DLF Camellias Club, Gurugram</span>
+        </p>
+
+        <!-- One button. "Watch with sound" (COPY.md) starts the film from
+             0:00 with sound. While the film plays, the same button turns
+             the sound on and off and reads "Sound on" or "Sound off": the
+             owner's wording (6 December 2026), kept here in data-label-*
+             and written in by rise.js. -->
+        <div class="rise-hero__actions" data-rise-actions data-rise-in>
+          <button class="rise-btn" type="button" data-rise-sound data-sound="idle" data-label-idle="Watch with sound" data-label-muted="Sound on" data-label-on="Sound off">
+            <svg data-icon-on viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l5 4v-13l-5 4zM16 9a4.2 4.2 0 0 1 0 6M18.6 6.5a8 8 0 0 1 0 11"/></svg>
+            <svg data-icon-off viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l5 4v-13l-5 4zM16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+            <span>Watch with sound</span>
+          </button>
+        </div>
+
+        <p class="rise-hero__cue" data-rise-copy data-rise-in><span>Scroll to relive the evening</span></p>
+
+      </div>
+    </section>
+
+    <!-- FIRST PAINT. This places the RISE letters over the cover image
+         before any other script has arrived, so the hero is drawn complete
+         straight away instead of waiting on the scripts at the end of the
+         page. rise.js calls the same function for every later layout
+         (resize, fonts). Measurements are Anton's own, in font units
+         (2048 per em); the letter shapes above have their baseline at y = 0. -->
+    <script>
+      window.__riseLayout = function () {
+        var hero = document.querySelector("[data-rise-hero]");
+        var stage = hero.querySelector("[data-rise-stage]");
+        var film = hero.querySelector("[data-rise-film]");
+        var cover = hero.querySelector("[data-rise-cover]");
+        var header = document.querySelector(".site-header");
+        var find = function (name) { return cover.querySelector("[data-rise-" + name + "]"); };
+        var px = function (n) { return Math.round(n * 100) / 100 + "px"; };
+        var num = function (n) { return Math.round(n * 1000) / 1000; };
+
+        var CAP = 1760;          // cap height
+        var INK_LEFT = 78;       // left edge of the R
+        var INK_WIDTH = 3112;    // left edge of the R to right edge of the E
+        var STEM = 340;          // width of the I
+        var I_CENTRE = 1208;     // centre of the I, from the letters' origin
+        var THE_INK_LEFT = 20;   // left edge of the T
+        var OVERSHOOT = 16;      // how far the S reaches past the cap line and the baseline
+
+        var vw = stage.clientWidth;
+        var desktop = window.matchMedia("(min-width: 1100px) and (min-aspect-ratio: 6/5)").matches;
+        var headerH = header ? header.getBoundingClientRect().height : 0;
+        var k;     // CSS pixels per font unit
+        var left;  // left edge of the R
+        var top;   // cap top of RISE
+        var vh;
+        var filmTop = 0; // where the film is, so the letters cut through only there
+        var filmHeight = stage.clientHeight;
+
+        if (desktop) {
+          // The I stands on the centre axis. RISE is 70% of the viewport
+          // wide unless the viewport is too short to hold THE above it and
+          // the button below it.
+          var TOP_GAP = 44, THE_GAP = 16, BELOW = 124;
+          vh = stage.clientHeight;
+          var fitWidth = (0.7 * vw) / INK_WIDTH;
+          var fitHeight = (vh - headerH - TOP_GAP - THE_GAP - BELOW) / (CAP + STEM);
+          k = Math.max(0.05, Math.min(fitWidth, fitHeight));
+          var lockup = STEM * k + THE_GAP + CAP * k;
+          var spare = Math.max(TOP_GAP, vh - headerH - BELOW - lockup);
+          top = headerH + spare / 2 + STEM * k + THE_GAP;
+          left = vw / 2 - (I_CENTRE - INK_LEFT) * k;
+          stage.style.removeProperty("--rise-the-space");
+        } else {
+          // Stacked: RISE is 92% of the viewport wide, centred in the film band.
+          var bandH = film.offsetHeight;
+          k = Math.max(0.03, Math.min((0.92 * vw) / INK_WIDTH, (bandH - 14) / CAP));
+          var inset = (bandH - CAP * k) / 2;
+          stage.style.setProperty("--rise-the-space", px(STEM * k + 16 - inset + 6));
+          top = film.offsetTop + inset; // read after the space above is set
+          left = (vw - INK_WIDTH * k) / 2;
+          vh = stage.clientHeight;
+          filmTop = film.offsetTop;
+          filmHeight = bandH;
+        }
+
+        var height = CAP * k;
+        var base = top + height;
+        var stem = STEM * k;
+        var ox = left + (I_CENTRE - INK_LEFT) * k; // centre of the I
+        var oy = top + height / 2;
+
+        find("letters").setAttribute(
+          "transform",
+          "translate(" + num(left - INK_LEFT * k) + " " + num(base) + ") scale(" + num(k) + ")"
+        );
+
+        var clip = find("film-clip");
+        clip.setAttribute("y", num(filmTop));
+        clip.setAttribute("height", num(filmHeight));
+
+        // The cover image fills the box around the four letters
+        var image = find("still");
+        var file = image.getAttribute(
+          window.matchMedia("(max-width: 767px)").matches ? "data-small" : "data-large"
+        );
+        if (image.getAttribute("href") !== file) image.setAttribute("href", file);
+        image.setAttribute("x", num(left));
+        image.setAttribute("y", num(top - OVERSHOOT * k));
+        image.setAttribute("width", num(INK_WIDTH * k));
+        image.setAttribute("height", num((CAP + 2 * OVERSHOOT) * k));
+
+        // THE: cap height equals the width of the I, 16px clear of the R
+        var kThe = stem / CAP;
+        find("the-layout").setAttribute(
+          "transform",
+          "translate(" + num(left - THE_INK_LEFT * kThe) + " " + num(top - 16) + ") scale(" + num(kThe) + ")"
+        );
+
+        // The arc: part of a circle 2.4 viewport widths in radius, peaking
+        // on the centre axis a fifth of the way up the letters
+        var apexX = vw / 2;
+        var apexY = base - 0.2 * height;
+        var radius = 2.4 * vw;
+        var x1 = -0.3 * vw;
+        var x2 = 1.3 * vw;
+        var edgeY = apexY + radius - Math.sqrt(radius * radius - (x1 - apexX) * (x1 - apexX));
+        var d = "M" + num(x1) + " " + num(edgeY) + "A" + num(radius) + " " + num(radius) + " 0 0 1 " + num(x2) + " " + num(edgeY);
+        var paths = cover.querySelectorAll("[data-rise-arc-path]");
+        for (var i = 0; i < paths.length; i += 1) paths[i].setAttribute("d", d);
+        var gradient = find("arc-gradient");
+        gradient.setAttribute("x1", "0");
+        gradient.setAttribute("x2", num(vw));
+        var glow = find("glow");
+        glow.setAttribute("cx", num(apexX));
+        glow.setAttribute("cy", num(apexY));
+        glow.setAttribute("r", num((desktop ? 0.55 : 0.95) * vw));
+        find("arc").dataset.apex = String(num(apexX));
+
+        // Measurements for the CSS (desktop composition)
+        stage.style.setProperty("--rise-left", px(left));
+        stage.style.setProperty("--rise-top", px(top));
+        stage.style.setProperty("--rise-base", px(base));
+        stage.style.setProperty("--rise-axis", px(ox));
+        stage.style.setProperty("--rise-col", px(Math.max(120, left - 24 - 48)));
+
+        return { desktop: desktop, vw: vw, vh: vh, left: left, height: height, stem: stem, ox: ox, oy: oy };
+      };
+
+      (function (root) {
+        // Held still (rise-static) and with the arc waiting until rise.js
+        // takes over; if it never does, the 2 second failsafe shows the rest.
+        root.classList.add("rise-live", "rise-static", "rise-arc-wait");
+        try {
+          window.__riseLayout();
+        } catch (err) {
+          root.classList.remove("rise-live", "rise-static", "rise-arc-wait");
+        }
+      })(document.documentElement);
+    </script>
+
+    <!-- ======================= 2. PROLOGUE =======================
+         A Ballroom black sheet that slides up over the pinned film.
+         The photograph (from "GRV08915": five people on stage, shown whole
+         at its own 3:2 shape) stands beside the body copy from 900px and
+         between the lines and the body below that. Its alt text is read
+         out by screen readers only and is not from COPY.md. -->
+    <section class="rise-prologue" data-rise-prologue>
+      <div class="rise-wrap rise-prologue__grid">
+        <div class="rise-prologue__lines">
+          <p class="rise-prologue__line" data-rise-line>Behind every business is a dream.</p>
+          <p class="rise-prologue__line" data-rise-line>Behind every success are years of hard work.</p>
+          <p class="rise-prologue__line rise-prologue__line--ember" data-rise-line>Every rise deserves to be celebrated.</p>
+        </div>
+        <figure class="rise-prologue__photo">
+          <span class="rise-prologue__frame" data-rise-drift>
+            <img src="../media/rise/photos/grv08915.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Five people standing together on stage, a trophy held between two of them" />
+          </span>
+        </figure>
+        <div class="rise-prologue__body">
+          <p>On 23 September 2026, more than 500 founders and business leaders from across India came together under one roof to celebrate the spirit of Indian enterprise.</p>
+          <p>Entrepreneurs who started small and dreamed big. Families who built businesses across generations. People who created livelihoods, entered new markets and refused to give up when things got difficult.</p>
+          <p>For one evening, we celebrated not just their businesses, but the people behind them.</p>
+          <p class="rise-prologue__last">The Rise was their evening.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 3. THE NIGHT IN NUMBERS =======================
+         Set like end credits: figures end left of the centre axis, captions
+         start right of it. data-rise-count figures count up once (rise.js);
+         "₹1 Lakh Cr+" and "2 AM" are set as they are and never count. -->
+    <section class="rise-numbers" data-rise-numbers>
+      <div class="rise-wrap">
+        <ul class="rise-numbers__list">
+          <li class="rise-number" data-rise-number>
+            <p class="rise-number__figure"><span class="rise-number__value"><span data-rise-count data-to="500" data-ms="1400">500</span><span class="rise-number__plus" data-rise-plus>+</span></span></p>
+            <p class="rise-number__caption">Founders and business leaders from across India</p>
+          </li>
+          <li class="rise-number">
+            <p class="rise-number__figure"><span class="rise-number__value">₹1 Lakh Cr<span class="rise-number__plus">+</span></span></p>
+            <p class="rise-number__caption">Of Indian enterprise in one room</p>
+          </li>
+          <li class="rise-number" data-rise-number>
+            <p class="rise-number__figure"><span class="rise-number__value"><span data-rise-count data-to="17" data-ms="900">17</span></span></p>
+            <p class="rise-number__caption">Rise Awards presented on the night</p>
+          </li>
+          <li class="rise-number">
+            <p class="rise-number__figure"><span class="rise-number__value">2 AM</span></p>
+            <p class="rise-number__caption">When the last conversation ended</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= 4. THE EVENING =======================
+         Four movements. A plain vertical sequence by default; on desktop
+         rise.js pins the stage and the movements travel sideways in depth,
+         tied directly to scroll. -->
+    <section class="rise-evening" data-rise-evening>
+      <div class="rise-evening__stage" data-rise-evening-stage>
+        <div class="rise-wrap">
+          <h2 class="rise-heading" id="rise-evening-title">How the evening unfolded.</h2>
+        </div>
+
+        <ol class="rise-evening__track" data-rise-track>
+          <li class="rise-movement" data-rise-movement>
+            <div class="rise-movement__words">
+              <p class="rise-movement__numeral" aria-hidden="true">I</p>
+              <h3 class="rise-movement__title">Welcome and Networking</h3>
+              <p class="rise-movement__text">Old friendships, new connections and real conversations. The evening began with people who shared one thing: the ambition to build something bigger.</p>
+            </div>
+            <div class="rise-movement__photo" data-rise-movement-photo></div>
+          </li>
+          <li class="rise-movement" data-rise-movement>
+            <div class="rise-movement__words">
+              <p class="rise-movement__numeral" aria-hidden="true">II</p>
+              <h3 class="rise-movement__title">The Founders' Panel</h3>
+              <p class="rise-movement__text">Some of India's most accomplished founders took the stage to share the stories behind their businesses. Honest conversations about starting from zero, building teams, scaling up and making the decisions nobody sees from the outside.</p>
+            </div>
+            <div class="rise-movement__photo" data-rise-movement-photo></div>
+          </li>
+          <li class="rise-movement" data-rise-movement>
+            <div class="rise-movement__words">
+              <p class="rise-movement__numeral" aria-hidden="true">III</p>
+              <h3 class="rise-movement__title">A Cultural Experience</h3>
+              <p class="rise-movement__text">Beyond business, the evening came alive with a specially curated cultural performance.</p>
+            </div>
+            <div class="rise-movement__photo" data-rise-movement-photo></div>
+          </li>
+          <li class="rise-movement" data-rise-movement>
+            <div class="rise-movement__words">
+              <p class="rise-movement__numeral" aria-hidden="true">IV</p>
+              <h3 class="rise-movement__title">The Rise Awards</h3>
+              <p class="rise-movement__text">17 awards. 17 journeys. Founders whose work created jobs, built businesses and made a difference well beyond themselves.</p>
+            </div>
+            <div class="rise-movement__photo" data-rise-movement-photo></div>
+          </li>
+        </ol>
+
+        <!-- The programme index. Shown only while the stage is pinned;
+             rise.js names each button after its movement. -->
+        <div class="rise-evening__index" role="group" aria-labelledby="rise-evening-title" data-rise-index>
+          <button type="button" class="rise-evening__mark" data-rise-mark>I</button>
+          <button type="button" class="rise-evening__mark" data-rise-mark>II</button>
+          <button type="button" class="rise-evening__mark" data-rise-mark>III</button>
+          <button type="button" class="rise-evening__mark" data-rise-mark>IV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 5. ON STAGE =======================
+         The five cards are drawn by rise.js from SPEAKERS in rise-data.js. -->
+    <section class="rise-onstage" data-rise-onstage>
+      <div class="rise-wrap">
+        <h2 class="rise-heading">Real journeys. Real lessons.</h2>
+        <p class="rise-sub">Founders behind some of India's best known businesses, sharing what it actually takes to build one.</p>
+        <ul class="rise-speakers" data-rise-speakers></ul>
+      </div>
+    </section>
+
+    <!-- ======================= 6. THE RISE AWARDS =======================
+         The arc's mid-page appearance, still, with the Glow behind the
+         heading. The cards are drawn by rise.js from AWARDS (a winner
+         marked show: false there is left out). Each front carries the
+         winner's photograph blurred to a shape; a band of light crosses
+         the grid once; a tap, or a pause with the mouse, turns a card. -->
+    <section class="rise-awards" data-rise-awards-section>
+      <div class="rise-light rise-light--awards" aria-hidden="true">
+        <svg class="rise-light__glow" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <radialGradient id="rise-glow-awards">
+              <stop offset="0" stop-color="#3A1C0C" />
+              <stop offset="1" stop-color="#3A1C0C" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#rise-glow-awards)" />
+        </svg>
+        <svg class="rise-arc" viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="rise-arc-awards" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+              <stop offset="0" stop-color="#F26A21" stop-opacity="0" />
+              <stop offset="0.22" stop-color="#F26A21" />
+              <stop offset="0.5" stop-color="#F5A04A" />
+              <stop offset="0.78" stop-color="#F26A21" />
+              <stop offset="1" stop-color="#F26A21" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path class="rise-arc__line rise-arc__line--wide" stroke="url(#rise-arc-awards)" d="M0 100Q500 -100 1000 100" />
+          <path class="rise-arc__line rise-arc__line--soft" stroke="url(#rise-arc-awards)" d="M0 100Q500 -100 1000 100" />
+          <path class="rise-arc__line rise-arc__line--core" stroke="url(#rise-arc-awards)" d="M0 100Q500 -100 1000 100" />
+        </svg>
+      </div>
+
+      <div class="rise-wrap">
+        <h2 class="rise-heading">Celebrating the extraordinary behind the everyday.</h2>
+        <div class="rise-awards__intro">
+          <p class="rise-sub">Behind every award are years of hard work, difficult decisions and the courage to keep growing. At The Rise 2026, we honoured 17 journeys from our community.</p>
+          <p class="rise-hint">Tap a card to discover the winner.</p>
+        </div>
+        <ul class="rise-awards__grid" data-rise-awards></ul>
+        <p class="rise-awards__footer">More than an award. A recognition of the journey.</p>
+      </div>
+    </section>
+
+    <!-- ======================= 7. THE GALLERY =======================
+         A ring of photographs seen from inside. The slots are drawn by
+         rise.js from GALLERY in rise-data.js; drag or swipe turns the
+         ring, a tap opens the photo. The ring shows small files; the
+         full-size file is fetched only when a photo is opened. -->
+    <section class="rise-gallery" data-rise-gallery>
+      <div class="rise-wrap">
+        <h2 class="rise-heading" id="rise-gallery-title">An evening worth reliving.</h2>
+        <p class="rise-sub">The faces, the moments and the memories that made The Rise 2026.</p>
+        <p class="rise-hint">Drag to explore. Tap any photo to take a closer look.</p>
+      </div>
+
+      <div class="rise-ring" data-rise-ring>
+        <div class="rise-ring__spin" data-rise-ring-spin></div>
+      </div>
+
+      <div class="rise-wrap rise-ring__controls">
+        <button class="rise-icon-btn" type="button" data-rise-ring-prev>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="rise-icon-btn" type="button" data-rise-ring-next>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================= 8. CLOSE =======================
+         The only centred text on the page. The arc rises as it arrives. -->
+    <section class="rise-close" data-rise-closing>
+      <div class="rise-light rise-light--close" aria-hidden="true" data-rise-close-light>
+        <svg class="rise-light__glow" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false" data-rise-close-glow>
+          <defs>
+            <radialGradient id="rise-glow-close">
+              <stop offset="0" stop-color="#3A1C0C" />
+              <stop offset="1" stop-color="#3A1C0C" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#rise-glow-close)" />
+        </svg>
+        <svg class="rise-arc" viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false" data-rise-close-arc>
+          <defs>
+            <linearGradient id="rise-arc-close" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+              <stop offset="0" stop-color="#F26A21" stop-opacity="0" />
+              <stop offset="0.22" stop-color="#F26A21" />
+              <stop offset="0.5" stop-color="#F5A04A" />
+              <stop offset="0.78" stop-color="#F26A21" />
+              <stop offset="1" stop-color="#F26A21" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path class="rise-arc__line rise-arc__line--wide" stroke="url(#rise-arc-close)" d="M0 100Q500 -100 1000 100" />
+          <path class="rise-arc__line rise-arc__line--soft" stroke="url(#rise-arc-close)" d="M0 100Q500 -100 1000 100" />
+          <path class="rise-arc__line rise-arc__line--core" stroke="url(#rise-arc-close)" d="M0 100Q500 -100 1000 100" />
+        </svg>
+      </div>
+
+      <div class="rise-wrap rise-close__inner">
+        <h2 class="rise-heading">Your rise could be next.</h2>
+        <p class="rise-close__body">The Rise is more than an annual celebration. It brings together a community of business owners who grow, learn and succeed together.</p>
+        <p class="rise-close__body">If you are building a business and believe its best years are still ahead, there is a place for you in this community.</p>
+        <p class="rise-close__human">Your journey begins with GAPS.</p>
+        <div class="rise-close__actions">
+          <a class="rise-btn rise-btn--primary" href="/" target="_blank" rel="noopener">Explore GAPS</a>
+          <a class="rise-btn rise-btn--outline" href="https://feeds.gapsindia.com/service/contact" target="_blank" rel="noopener">Talk to us</a>
+        </div>
+        <p class="rise-close__signoff">
+          <span>THE RISE 2026</span>
+          <span>IamSMEofIndia × GAPS</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- The gallery's full-size view. Filled by rise.js. -->
+    <dialog class="rise-lightbox" data-rise-lightbox data-lenis-prevent aria-labelledby="rise-gallery-title">
+      <div class="rise-lightbox__ground" data-rise-lightbox-ground></div>
+      <div class="rise-lightbox__frame" data-rise-lightbox-frame></div>
+      <div class="rise-bar">
+        <div class="rise-bar__group">
+          <button class="rise-icon-btn" type="button" data-rise-lightbox-prev>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+          </button>
+          <button class="rise-icon-btn" type="button" data-rise-lightbox-next>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <button class="rise-icon-btn" type="button" data-rise-lightbox-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        </button>
+      </div>
+    </dialog>
+
+  </main>
+
+  <!-- ======================= FOOTER (shared GAPS footer) ======================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div>
+          <a href="https://rajivkchawla.com/" class="wordmark">Rajiv K Chawla</a>
+          <p class="site-footer__tagline">Business coach for India's MSMEs and startups.</p>
+          <!-- External subdomain — new tab, unlike the same-tab site links -->
+          <nav class="site-footer__nav" aria-label="Footer">
+            <a href="https://feeds.gapsindia.com/" target="_blank" rel="noopener">Resource Hub</a>
+            <a href="./">The Rise</a>
+          </nav>
+        </div>
+
+        <!-- Social links: socials open in new tabs; mailto stays same-tab -->
+        <ul class="site-footer__social">
+          <li>
+            <a href="https://www.linkedin.com/in/rajiv-k-chawla-44204321/" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/rajivchawlaindia/" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.8.72 1.47 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/rajivchawlaind" aria-label="Twitter / X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@rajivkchawla" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/rajivchawlaindia" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21.9v-7.9h2.66l.4-3.09H13.4V8.94c0-.9.25-1.5 1.54-1.5h1.63V4.67c-.28-.04-1.25-.12-2.38-.12-2.36 0-3.97 1.44-3.97 4.08v2.28H7.55v3.09h2.67v7.9h3.18z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:es@gapsindia.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4H2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1zm-1.4 2L12 12.53 3.4 6h17.2zM3 18V7.87l8.4 6.38a1 1 0 0 0 1.2 0L21 7.87V18H3z"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <p class="site-footer__bottom">
+        &copy; <span data-current-year>2026</span> Rajiv K Chawla. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================= SCRIPTS =======================
+       GSAP, ScrollTrigger and Lenis: the same CDN builds the home page uses.
+       main.js is the shared site module (header, mobile menu, Lenis, footer
+       year). rise.js is this page; it imports rise-data.js. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script type="module" src="../assets/js/main.js"></script>
+  <script type="module" src="rise.js"></script>
+</body>
+</html>

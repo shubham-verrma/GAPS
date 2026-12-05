@@ -26,8 +26,9 @@
   <!-- Fonts: Fraunces (headings) + Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Fraunces variable: roman + italic, weights 300–700, SOFT optical axis (used by heading accents) -->
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Fraunces variable: roman + italic, weights 300–700, SOFT optical axis (used by heading accents).
+       Montserrat 600 is for the "Relive The RISE" button only. -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter:wght@400;500;600&family=Montserrat:wght@600&display=swap" rel="stylesheet" />
 
   <!-- Styles -->
   <link rel="stylesheet" href="assets/css/styles.css" />
@@ -91,6 +92,16 @@
           <li><a href="https://rajivkchawla.com/" class="site-nav__link">Home</a></li>
           <li><a href="/" class="site-nav__link" aria-current="page">GAPS Program</a></li>
           <li><a href="https://rajivkchawla.com/events.html" class="site-nav__link">Upcoming Events</a></li>
+          <!-- "Relive The RISE": this page only, never on /rise/. Same tab.
+               The short label takes over where the bar is tight. -->
+          <li>
+            <a href="/rise/" class="relive-rise">
+              <span class="relive-rise__pill">
+                <span class="relive-rise__label relive-rise__label--long">Relive The RISE</span>
+                <span class="relive-rise__label relive-rise__label--short">The RISE</span>
+              </span>
+            </a>
+          </li>
           <li><a href="https://rajivkchawla.com/team.html" class="site-nav__link">Team</a></li>
         </ul>
       </nav>
@@ -120,6 +131,12 @@
     </button>
     <!-- Site navigation first (cross-site, same tab), then a gold
          hairline, then this page's section index -->
+    <!-- "Relive The RISE": first in the menu, full width. This page only. -->
+    <a href="/rise/" class="relive-rise relive-rise--menu">
+      <span class="relive-rise__pill">
+        <span class="relive-rise__label">Relive The RISE</span>
+      </span>
+    </a>
     <a href="https://rajivkchawla.com/" class="mobile-menu__link mobile-menu__link--site">Home</a>
     <a href="https://rajivkchawla.com/events.html" class="mobile-menu__link mobile-menu__link--site">Upcoming Events</a>
     <a href="https://rajivkchawla.com/team.html" class="mobile-menu__link mobile-menu__link--site">Team</a>
@@ -1198,6 +1215,7 @@
           <!-- External subdomain — new tab, unlike the same-tab site links -->
           <nav class="site-footer__nav" aria-label="Footer">
             <a href="https://feeds.gapsindia.com/" target="_blank" rel="noopener">Resource Hub</a>
+            <a href="rise/">The Rise</a>
           </nav>
         </div>
 

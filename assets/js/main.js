@@ -57,6 +57,7 @@ if (motionOK) {
   gsap.registerPlugin(ScrollTrigger);
 
   lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+  window.gapsLenis = lenis; // shared with /rise, which tightens it while its evening section is pinned
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);

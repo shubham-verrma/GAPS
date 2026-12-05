@@ -5006,6 +5006,18 @@ html.js-ready:not(.no-motion) .hero__portrait-mask {
   }
 }
 
+/* The GAPS home page collapses earlier, below 1000px: its nav carries
+   the "Relive The RISE" button and has no room for it under that width.
+   /rise/ (body.page-rise) has no such button and keeps the 860px rule. */
+@media (max-width: 999px) {
+  .page-gaps:not(.page-rise) .site-nav {
+    display: none;
+  }
+  .page-gaps:not(.page-rise) .nav-toggle {
+    display: flex;
+  }
+}
+
 @media (max-width: 480px) {
   :root {
     --header-height: 64px;
@@ -5326,5 +5338,212 @@ html.js-ready:not(.no-motion) .hero__portrait-mask {
     font-style: italic;
     color: var(--color-muted);
     margin-bottom: var(--space-2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   "Relive The RISE" button (index.html only: desktop nav and mobile menu)
+   Everything here hangs off .relive-rise, a class nothing else uses, so
+   no other part of the site changes. The button is not on /rise/.
+
+     a.relive-rise          the link: its box is fixed, so the label's font
+                            arriving late moves nothing. Lifts on hover.
+     .relive-rise__pill     the pill. Carries the shake.
+     .relive-rise__pill::before   the glow behind it. Carries the breathing.
+     a.relive-rise::before  a second, wider glow that shows on hover only.
+
+   Only opacity and transform are animated.
+   -------------------------------------------------------------------------- */
+.relive-rise {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 158px;              /* fixed: Montserrat arriving late cannot move the nav */
+  height: 38px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  font-family: "Montserrat", var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.relive-rise__pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  /* 7 second cycle: still for 6.4 seconds, then one 600ms shake */
+  animation: relive-rise-shake 7s ease-in-out infinite;
+}
+
+/* The face sits above the glow. #C9471A, a deeper ember: white text on it
+   is 4.77:1. The glow around it stays the brighter #F26A21. */
+.relive-rise__pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #C9471A;
+}
+
+/* The glow: a soft ember halo that breathes on a 2.4 second cycle. It
+   never grows past the pill's own edge, so no gap opens between the two;
+   it only draws in and dims. */
+.relive-rise__pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #F26A21;
+  box-shadow:
+    0 0 18px 3px rgba(242, 106, 33, 0.75),
+    0 0 5px 1px rgba(242, 106, 33, 0.9);
+  opacity: 0.5;
+  animation: relive-rise-breathe 1.2s ease-in-out infinite alternate;
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+/* Hover only: a wider halo behind everything, faded in */
+.relive-rise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 30px 7px rgba(242, 106, 33, 0.6);
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.relive-rise__label {
+  position: relative;
+  z-index: 1;
+}
+
+.relive-rise__label--short {
+  display: none;
+}
+
+/* 1000px to 1100px: the short label, in a narrower box. Below 1000px
+   this page's nav is the hamburger menu (section 13, Responsive). */
+@media (max-width: 1100px) {
+  .relive-rise:not(.relive-rise--menu) {
+    width: 104px;
+  }
+
+  .relive-rise__label--long {
+    display: none;
+  }
+
+  .relive-rise__label--short {
+    display: inline;
+  }
+}
+
+/* Nothing runs while the menu is closed */
+.mobile-menu:not(.is-open) .relive-rise__pill,
+.mobile-menu:not(.is-open) .relive-rise__pill::before {
+  animation-play-state: paused;
+}
+
+/* Hover: the shake stops, the glow brightens, the button lifts */
+@media (hover: hover) and (pointer: fine) {
+  .relive-rise:hover {
+    transform: translateY(-2px);
+  }
+
+  .relive-rise:hover .relive-rise__pill {
+    animation: none;
+  }
+
+  .relive-rise:hover .relive-rise__pill::before {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .relive-rise:hover::before {
+    opacity: 1;
+  }
+}
+
+.relive-rise:active {
+  transform: scale(0.97);
+}
+
+/* Keyboard focus: ink on the light bar, white once the bar is dark */
+.relive-rise:focus-visible {
+  outline: 2px solid #0E1116;
+  outline-offset: 4px;
+}
+
+.site-header.is-over-dark .relive-rise:focus-visible,
+.mobile-menu .relive-rise:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+/* Mobile menu: first item, full width. The top margin drops it clear of
+   the menu's close button, which is pinned over the first row's right end
+   (46px tall, 12px above the row, with 12px of air beneath it). */
+.relive-rise--menu {
+  display: flex;
+  width: 100%;
+  height: 52px;
+  margin-top: 46px;
+  margin-bottom: var(--space-2);
+  font-size: 1.0625rem;
+}
+
+@keyframes relive-rise-breathe {
+  from {
+    opacity: 0.35;
+    transform: scale(0.985, 0.92);
+  }
+  to {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+}
+
+@keyframes relive-rise-shake {
+  0%, 91.4% { transform: translateX(0); }
+  92.7%     { transform: translateX(-4px); }
+  94.1%     { transform: translateX(3.5px); }
+  95.5%     { transform: translateX(-3px); }
+  96.9%     { transform: translateX(2px); }
+  98.3%     { transform: translateX(-1px); }
+  100%      { transform: translateX(0); }
+}
+
+/* Reduced motion: no breathing, no shake, no lift. A static glow only. */
+@media (prefers-reduced-motion: reduce) {
+  .relive-rise,
+  .relive-rise::before,
+  .relive-rise__pill::before {
+    transition: none;
+  }
+
+  .relive-rise__pill,
+  .relive-rise__pill::before {
+    animation: none;
+  }
+
+  .relive-rise__pill::before {
+    opacity: 0.7;
+    transform: none;
+  }
+
+  .relive-rise:hover,
+  .relive-rise:active {
+    transform: none;
   }
 }
